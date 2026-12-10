@@ -512,4 +512,4 @@ function incoming(id,L){if(typeof SFX!=='undefined')SFX.play('se_letter_arrive')
     catch(e){closeDlg();toast(errMsg(e),true);}};
   q$('#mpok').onclick=()=>ans('ok');q$('#mpng').onclick=()=>ans('ng');}
 
-window.NET={open,save:saveLocal,download,isHost:()=>M.role==='host'&&!!M.auth,record,ready,unready,isReady:()=>M.ready,rtFrac,rtCtl,waitTxt,leftSec,afterResult,letter};
+window.NET={code:()=>M.code,fmtCode,open,save:saveLocal,download,isHost:()=>M.role==='host'&&!!M.auth,record,ready,unready,isReady:()=>M.ready,rtFrac,rtCtl,waitTxt,leftSec,afterResult,letter};
