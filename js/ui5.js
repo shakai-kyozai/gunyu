@@ -682,8 +682,12 @@ function topTabsUI(){const bar=$('#topTabs');if(!bar||!S)return;const me=S.me;
   const badge={army:unmoved().length,pol:POLICIES.filter(p=>p.y<=yearNow()&&!S.pol[me][p.id]&&policyOk(me,p.id).ok).length,dip:myInbox().length,log:0};
   bar.innerHTML=TABS.map(([k,n,ic])=>`<button type="button" class="ttab ${UI.tab===k?'on':''}" onclick="setTab('${k}')"><span class="tti">${ic}</span>${n}${badge[k]?`<i class="ttb">${badge[k]}</i>`:''}</button>`).join('')
    +`<span class="tsum"><span class="tsk" title="石高">${TI.rice}<b>${kokuOf(me)}</b>万石</span><span class="tsg" title="金">${TI.koban}<b>${S.gold[me]}</b></span><span class="tsh" title="兵の数">${TI.gar()}<b>${(troopsOf(me)*100).toLocaleString()}</b>人</span></span>`
+   +(S.mode==='multi'&&window.NET&&NET.code&&NET.code()?`<button type="button" class="troom" onclick="roomDlg()" title="部屋番号を大きく出す"><span class="trl">部屋番号</span><b>${esc(NET.fmtCode(NET.code()))}</b></button>`:'')
    +(myInbox().length?`<button type="button" class="tmail" onclick="UI.tab='dip';renderPanel()" title="ほかの家から書状が届いている"><span class="tmi"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2z" fill="#f6edd2" stroke="#8a5a30" stroke-width="1.2"/><path d="M2 5l10 8 10-8" fill="none" stroke="#8a5a30" stroke-width="1.6"/><circle cx="12" cy="13.5" r="2.6" fill="#a8382a"/></svg><i>${S.inbox.length}</i></span><span>書状が<b>${S.inbox.length}</b>通 届いている</span></button>`:'')
    ;}
+// みんなで遊ぶ：部屋番号を大きく出す（ゲームが始まったあとでも、入り直す人に見せられるように）
+function roomDlg(){if(!window.NET||!NET.code||!NET.code())return;
+  openDlg(`<div class="roombig"><h3>部屋番号</h3><div class="rbn">${esc(NET.fmtCode(NET.code()))}</div><p class="hint">画面を閉じてしまった人は、「みんなで遊ぶ」でこの部屋番号を入れ、同じニックネームで入り直します。</p></div><div class="row"><button class="btn pri" type="button" onclick="closeDlg()">とじる</button></div>`,'',true);}
 // 地域をクリックしたとき：その地域の持ち主の家との外交
 function dipBox(o){const me=S.me;if(!o||!H[o]||o===me||!alive(o)||S.dead[me])return '';
   const r=rel(me,o);const L=k=>LETTER_TYPES.find(t=>t.id===k);const myLord=S.lord&&S.lord[me],oLord=S.lord&&S.lord[o];
